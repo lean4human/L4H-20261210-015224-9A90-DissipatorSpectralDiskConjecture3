@@ -24,6 +24,30 @@
           "value": "这一尺度由生成元在纯态上的作用确定。若圆盘界成立，就可用纯态数据同时约束每个特征值的实部和虚部。"
         }
       },
+      "review": {
+        "boundary_cases": "In dimension zero a nonzero eigenmatrix cannot exist. With no jumps, or in dimension one with traceless jumps, the positive-dimensional scale is zero. The closed disk includes points at distance one.",
+        "correspondence": {
+          "conclusion": "For each admissible eigenvalue the modulus of one plus that eigenvalue divided by the scale is at most one. This is containment of the rescaled spectrum in the closed disk centered at minus one.",
+          "correspondence": "The relation between the manuscript and Lean is given by the finite index shift, conjugate transpose and anticommutator, the projector and generator expectation, compactness of the positive-dimensional unit sphere, and the eigenmatrix description of finite-dimensional spectrum.",
+          "definitions": "Equation (6) at H equal to zero gives the dissipator and its finite weighted sum. Equation (88) gives the pure-state expectation norm over unit vectors. In positive dimension, its maximum equals the real supremum in the frozen target.",
+          "hypotheses": "The target quantifies over all finite sizes and indexed complex jump matrices with trace zero and real rates at least zero. It requires a positive scale, a nonzero complex matrix, and the eigenmatrix equation. Equation (58) supplies the canonical traceless context.",
+          "reviewer": "site-review-NWYzCtgN94wHih6QbrnalWxXL1I3mRz4tQnWHcvn5Fc",
+          "scope": "The registered proposition concerns purely dissipative finite GKLS generators. The cited preprint poses the broader positive trace-preserving case, and the formal TrureTuring result refutes the registered proposition. The source archive explains the witness as a completely positive trace-preserving semigroup.",
+          "source_statement": "ArXiv:2504.07903v1, §5 p. 19, Conjecture 3 and Eq. (88) assert disk containment for rescaled generators of positive trace-preserving dynamics. Here the frozen title and manuscript specify the finite purely dissipative GKLS subclass."
+        },
+        "dependencies": "The frozen target uses Mathlib matrix trace and complex arithmetic. The independent source correspondence uses the preprint and manuscript. The separate disproof cites the fixed TrureTuring theorem through the Solution.lean import.",
+        "domains": "N and m are natural numbers. Rates are real, jumps and eigenmatrices are complex matrices, pure states are unit complex vectors, and the scaling parameter is real. Finite positive rates remain an equivalent presentation after omitting the zero-rate summands.",
+        "evidence": {
+          "audit_sha256": "1d9ac15b038f7d64b9326a9f1ffb63948ad4dc729ea6284ac5076330f0c4966a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f721c0b87c58e563bcfbb2ded8f4b30c08982573f01e0ccbac02009ac44c7750"
+        },
+        "nonvacuity": "The fixed declaration uses dimension three, one traceless jump of rate one, a positive scale and a nonzero eigenmatrix. Its cited witness exhibits a strict violation of the bound.",
+        "preparer": "site-publication-e5dcfbf0c6018500415d8c10ec78b6e948e3da55",
+        "reviewer": "site-review-NWYzCtgN94wHih6QbrnalWxXL1I3mRz4tQnWHcvn5Fc",
+        "source_sha256": "9deb8db47be52892c01577d312c2e64f56aee7fa83a5a8fef1de06796231ae24",
+        "target_digest": "2781df942b294f0d8899c99853e3815861600a1e83c59449c952620c10d5c3b3"
+      },
       "source": {
         "authors": [
           "Dariusz Chruściński",
@@ -37,7 +61,7 @@
         "revision": "e5dcfbf0c6018500415d8c10ec78b6e948e3da55",
         "sha256": "9deb8db47be52892c01577d312c2e64f56aee7fa83a5a8fef1de06796231ae24"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2781df942b294f0d8899c99853e3815861600a1e83c59449c952620c10d5c3b3"
     }
   }
