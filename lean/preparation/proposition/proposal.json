@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N,m$ be natural numbers. For $1\\le k\\le m$, let $\\gamma_k\\ge 0$ be real and let $L_k\\in M_N(\\mathbb C)$ satisfy $\\operatorname{tr}(L_k)=0$.",
+      "id": "finite-traceless-gkls-data",
+      "lean_fragment": "  ∀ (N m : ℕ) (γ : Fin m → ℝ) (L : Fin m → Matrix (Fin N) (Fin N) ℂ),\n    (∀ k, 0 ≤ γ k) → (∀ k, (L k).trace = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal D_L(\\rho)\n  &= L\\rho L^\\dagger-\\tfrac12\\bigl(L^\\dagger L\\rho+\\rho L^\\dagger L\\bigr),\\\\",
+      "id": "single-jump-dissipator",
+      "lean_fragment": "noncomputable def DissipatorSpectralDiskTarget.dissipator {N : ℕ}\n    (L ρ : Matrix (Fin N) (Fin N) ℂ) : Matrix (Fin N) (Fin N) ℂ :=\n  L * ρ * Lᴴ - (1 / 2 : ℂ) • (Lᴴ * L * ρ + ρ * (Lᴴ * L))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal L(\\rho) &= \\sum_{k=1}^{m}\\gamma_k\\mathcal D_{L_k}(\\rho).",
+      "id": "purely-dissipative-generator",
+      "lean_fragment": "noncomputable def DissipatorSpectralDiskTarget.generator {N m : ℕ}\n    (γ : Fin m → ℝ) (L : Fin m → Matrix (Fin N) (Fin N) ℂ)\n    (ρ : Matrix (Fin N) (Fin N) ℂ) : Matrix (Fin N) (Fin N) ℂ :=\n  ∑ k, (γ k : ℂ) • DissipatorSpectralDiskTarget.dissipator (L k) ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the pure-state scale by\n$$\n\\nu=\\sup_{\\|\\psi\\|_2=1}\n     \\bigl|\\psi^\\dagger\\mathcal L(\\psi\\psi^\\dagger)\\psi\\bigr|.\n$$",
+      "id": "pure-state-scale",
+      "lean_fragment": "noncomputable def DissipatorSpectralDiskTarget.scale {N m : ℕ}\n    (γ : Fin m → ℝ) (L : Fin m → Matrix (Fin N) (Fin N) ℂ) : ℝ :=\n  sSup {r : ℝ | ∃ ψ : Fin N → ℂ,\n    (∑ i, ‖ψ i‖ ^ 2) = 1 ∧\n      r = ‖star ψ ⬝ᵥ\n        (DissipatorSpectralDiskTarget.generator γ L (vecMulVec ψ (star ψ)) *ᵥ ψ)‖}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $\\nu>0$, does every $\\lambda\\in\\mathbb C$ and every nonzero $X\\in M_N(\\mathbb C)$ satisfying $\\mathcal L(X)=\\lambda X$ obey",
+      "id": "positive-scale-eigenpair",
+      "lean_fragment": "    0 < DissipatorSpectralDiskTarget.scale γ L →\n    ∀ (lam : ℂ) (X : Matrix (Fin N) (Fin N) ℂ),\n      X ≠ 0 → DissipatorSpectralDiskTarget.generator γ L X = lam • X →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\left|1+\\frac{\\lambda}{\\nu}\\right|\\le 1.\n$$\nThis asks whether the spectrum of $\\mathcal L/\\nu$ lies in the closed disk of radius $1$ centered at $-1$.",
+      "id": "closed-disk-conclusion",
+      "lean_fragment": "        ‖1 + lam / (DissipatorSpectralDiskTarget.scale γ L : ℂ)‖ ≤ 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e5dcfbf0c6018500415d8c10ec78b6e948e3da55",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the purely dissipative finite-dimensional GKLS case of Conjecture 3 as a universal bound on nonzero eigenmatrices. The target specifies a positive scale so that normalization is defined.",
+      "credit": "Dariusz Chruściński, Sergey Denisov, Wojciech Tarnowski and Karol Życzkowski posed Conjecture 3 in the 2025 preprint arXiv:2504.07903v1. The fixed TrureTuring declaration supplies a formal counterexample to the registered GKLS case.",
+      "motivation": "The paper seeks a spectral enclosure for dissipative quantum Markov generators using a scale computed from the generator on pure states. Such an enclosure would constrain both parts of each complex eigenvalue.",
+      "statement": "Let $N,m$ be natural numbers. For $1\\le k\\le m$, let $\\gamma_k\\ge 0$ be real and let $L_k\\in M_N(\\mathbb C)$ satisfy $\\operatorname{tr}(L_k)=0$. Define the purely dissipative GKLS generator by\n$$\n\\begin{aligned}\n\\mathcal D_L(\\rho)\n  &= L\\rho L^\\dagger-\\tfrac12\\bigl(L^\\dagger L\\rho+\\rho L^\\dagger L\\bigr),\\\\\n\\mathcal L(\\rho) &= \\sum_{k=1}^{m}\\gamma_k\\mathcal D_{L_k}(\\rho).\n\\end{aligned}\n$$\nDefine the pure-state scale by\n$$\n\\nu=\\sup_{\\|\\psi\\|_2=1}\n     \\bigl|\\psi^\\dagger\\mathcal L(\\psi\\psi^\\dagger)\\psi\\bigr|.\n$$\nIf $\\nu>0$, does every $\\lambda\\in\\mathbb C$ and every nonzero $X\\in M_N(\\mathbb C)$ satisfying $\\mathcal L(X)=\\lambda X$ obey\n$$\n\\left|1+\\frac{\\lambda}{\\nu}\\right|\\le 1.\n$$\nThis asks whether the spectrum of $\\mathcal L/\\nu$ lies in the closed disk of radius $1$ centered at $-1$.",
+      "title": "Chruściński–Denisov–Tarnowski–Życzkowski Conjecture 3 for purely dissipative GKLS generators"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题将猜想 3 的有限维纯耗散 GKLS 情形表为全体非零特征矩阵上的圆盘不等式，并显式要求缩放尺度为正。",
+      "credit": "Dariusz Chruściński、Sergey Denisov、Wojciech Tarnowski 与 Karol Życzkowski 在 2025 年预印本 arXiv:2504.07903v1 提出猜想 3。TrureTuring 的固定声明给出登记之 GKLS 情形的形式化反例。",
+      "motivation": "论文用生成元在纯态上的作用定义缩放尺度，并据此提出耗散量子 Markov 生成元的谱界。若该圆盘界成立，它将同时约束每个复特征值的实部和虚部。",
+      "statement": "设 $N,m$ 为自然数。对 $1\\le k\\le m$，取非负实数 $\\gamma_k$ 和满足 $\\operatorname{tr}(L_k)=0$ 的复矩阵 $L_k\\in M_N(\\mathbb C)$。定义纯耗散 GKLS 生成元\n$$\n\\begin{aligned}\n\\mathcal D_L(\\rho)\n  &= L\\rho L^\\dagger-\\tfrac12\\bigl(L^\\dagger L\\rho+\\rho L^\\dagger L\\bigr),\\\\\n\\mathcal L(\\rho) &= \\sum_{k=1}^{m}\\gamma_k\\mathcal D_{L_k}(\\rho).\n\\end{aligned}\n$$\n定义纯态尺度\n$$\n\\nu=\\sup_{\\|\\psi\\|_2=1}\n     \\bigl|\\psi^\\dagger\\mathcal L(\\psi\\psi^\\dagger)\\psi\\bigr|.\n$$\n若 $\\nu>0$，对任意 $\\lambda\\in\\mathbb C$ 和满足 $\\mathcal L(X)=\\lambda X$ 的非零矩阵 $X\\in M_N(\\mathbb C)$，是否都有\n$$\n\\left|1+\\frac{\\lambda}{\\nu}\\right|\\le 1.\n$$\n也就是说，$\\mathcal L/\\nu$ 的谱是否包含在以 $-1$ 为圆心、半径为 $1$ 的闭圆盘内？",
+      "title": "Chruściński–Denisov–Tarnowski–Życzkowski 猜想 3 的纯耗散 GKLS 情形"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-015224-9A90-DissipatorSpectralDiskConjecture3",
+  "review_scope": {
+    "boundary_cases": "In dimension zero a nonzero eigenmatrix cannot exist. With no jumps, or in dimension one with traceless jumps, the positive-dimensional scale is zero. The closed disk includes points at distance one.",
+    "correspondence": {
+      "conclusion": "For each admissible eigenvalue the modulus of one plus that eigenvalue divided by the scale is at most one. This is containment of the rescaled spectrum in the closed disk centered at minus one.",
+      "correspondence": "The relation between the manuscript and Lean is given by the finite index shift, conjugate transpose and anticommutator, the projector and generator expectation, compactness of the positive-dimensional unit sphere, and the eigenmatrix description of finite-dimensional spectrum.",
+      "definitions": "Equation (6) at H equal to zero gives the dissipator and its finite weighted sum. Equation (88) gives the pure-state expectation norm over unit vectors. In positive dimension, its maximum equals the real supremum in the frozen target.",
+      "hypotheses": "The target quantifies over all finite sizes and indexed complex jump matrices with trace zero and real rates at least zero. It requires a positive scale, a nonzero complex matrix, and the eigenmatrix equation. Equation (58) supplies the canonical traceless context.",
+      "reviewer": "site-review-NWYzCtgN94wHih6QbrnalWxXL1I3mRz4tQnWHcvn5Fc",
+      "scope": "The registered proposition concerns purely dissipative finite GKLS generators. The cited preprint poses the broader positive trace-preserving case, and the formal TrureTuring result refutes the registered proposition. The source archive explains the witness as a completely positive trace-preserving semigroup.",
+      "source_statement": "ArXiv:2504.07903v1, §5 p. 19, Conjecture 3 and Eq. (88) assert disk containment for rescaled generators of positive trace-preserving dynamics. Here the frozen title and manuscript specify the finite purely dissipative GKLS subclass."
+    },
+    "dependencies": "The frozen target uses Mathlib matrix trace and complex arithmetic. The independent source correspondence uses the preprint and manuscript. The separate disproof cites the fixed TrureTuring theorem through the Solution.lean import.",
+    "domains": "N and m are natural numbers. Rates are real, jumps and eigenmatrices are complex matrices, pure states are unit complex vectors, and the scaling parameter is real. Finite positive rates remain an equivalent presentation after omitting the zero-rate summands.",
+    "nonvacuity": "The fixed declaration uses dimension three, one traceless jump of rate one, a positive scale and a nonzero eigenmatrix. Its cited witness exhibits a strict violation of the bound.",
+    "preparer": "site-publication-e5dcfbf0c6018500415d8c10ec78b6e948e3da55",
+    "reviewer": "site-review-NWYzCtgN94wHih6QbrnalWxXL1I3mRz4tQnWHcvn5Fc",
+    "source_sha256": "9deb8db47be52892c01577d312c2e64f56aee7fa83a5a8fef1de06796231ae24",
+    "target_digest": "2781df942b294f0d8899c99853e3815861600a1e83c59449c952620c10d5c3b3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dariusz Chruściński",
+      "Sergey Denisov",
+      "Wojciech Tarnowski",
+      "Karol Życzkowski"
+    ],
+    "locator": "§5 “Beyond complete positivity”, p. 19, Conjecture 3 and Eq. (88). The GKLS formula is Eq. (6), p. 3. The purely dissipative scope is stated on pp. 4 and 12.",
+    "path": "README.md",
+    "prior_credit": "The authors posed Conjecture 3 for generators of positive trace-preserving dynamics and gave examples in §5. TrureTuring’s fixed result refutes its purely dissipative GKLS case, which also supplies a counterexample to the broader claim.",
+    "revision": "e5dcfbf0c6018500415d8c10ec78b6e948e3da55",
+    "sha256": "9deb8db47be52892c01577d312c2e64f56aee7fa83a5a8fef1de06796231ae24"
+  },
+  "source_digest": "9deb8db47be52892c01577d312c2e64f56aee7fa83a5a8fef1de06796231ae24",
+  "sources": {
+    "README.md": {
+      "sha256": "9deb8db47be52892c01577d312c2e64f56aee7fa83a5a8fef1de06796231ae24"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Trace\nimport Mathlib.Analysis.Complex.Basic\n\nopen Complex Matrix\nopen scoped BigOperators\n\nnoncomputable def DissipatorSpectralDiskTarget.dissipator {N : ℕ}\n    (L ρ : Matrix (Fin N) (Fin N) ℂ) : Matrix (Fin N) (Fin N) ℂ :=\n  L * ρ * Lᴴ - (1 / 2 : ℂ) • (Lᴴ * L * ρ + ρ * (Lᴴ * L))\n\nnoncomputable def DissipatorSpectralDiskTarget.generator {N m : ℕ}\n    (γ : Fin m → ℝ) (L : Fin m → Matrix (Fin N) (Fin N) ℂ)\n    (ρ : Matrix (Fin N) (Fin N) ℂ) : Matrix (Fin N) (Fin N) ℂ :=\n  ∑ k, (γ k : ℂ) • DissipatorSpectralDiskTarget.dissipator (L k) ρ\n\nnoncomputable def DissipatorSpectralDiskTarget.scale {N m : ℕ}\n    (γ : Fin m → ℝ) (L : Fin m → Matrix (Fin N) (Fin N) ℂ) : ℝ :=\n  sSup {r : ℝ | ∃ ψ : Fin N → ℂ,\n    (∑ i, ‖ψ i‖ ^ 2) = 1 ∧\n      r = ‖star ψ ⬝ᵥ\n        (DissipatorSpectralDiskTarget.generator γ L (vecMulVec ψ (star ψ)) *ᵥ ψ)‖}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (N m : ℕ) (γ : Fin m → ℝ) (L : Fin m → Matrix (Fin N) (Fin N) ℂ),\n    (∀ k, 0 ≤ γ k) → (∀ k, (L k).trace = 0) →\n    0 < DissipatorSpectralDiskTarget.scale γ L →\n    ∀ (lam : ℂ) (X : Matrix (Fin N) (Fin N) ℂ),\n      X ≠ 0 → DissipatorSpectralDiskTarget.generator γ L X = lam • X →\n        ‖1 + lam / (DissipatorSpectralDiskTarget.scale γ L : ℂ)‖ ≤ 1\n",
+    "state": "preparing",
+    "target_digest": "2781df942b294f0d8899c99853e3815861600a1e83c59449c952620c10d5c3b3"
+  },
+  "target_id": "proposition"
+}
