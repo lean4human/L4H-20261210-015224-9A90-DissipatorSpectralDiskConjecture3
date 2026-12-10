@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When m is zero there are no rates or jump constraints. When N is one, every traceless jump is zero. In dimension zero there is no nonzero eigenmatrix.",
+      "clause": "finite-traceless-gkls-data",
+      "conclusion": "These binders and premises fix the admissible data of the disk assertion. The complex entries of the jumps and the real rates are kept distinct.",
+      "definitions": "Fin m corresponds to indices one through m by adding one to its zero-based indices. The Lean trace is the sum of the diagonal entries.",
+      "dependencies": "Mathlib supplies Fin, the complex matrix type and its trace. The premises are stated explicitly in the frozen proposition.",
+      "hypotheses": "For each index the rate is a nonnegative real and the jump has trace zero. Equation (6) uses positive rates and summands with rate zero can be dropped.",
+      "nonvacuity": "The fixed upstream counterexample has dimension three, one traceless complex jump and rate one, so all premises on the indexed data can hold.",
+      "quantifiers": "The natural numbers N and m range universally, followed by all real rate vectors and complex N by N jump matrices indexed by Fin m.",
+      "scope_and_credit": "The 2025 paper gives the GKLS form in Eq. (6) and its canonical traceless setting in Eq. (58). The Lean target uses the finite traceless-jump representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero jump or zero input matrix makes this term zero. Matrix sizes remain compatible for every dimension in the definition.",
+      "clause": "single-jump-dissipator",
+      "conclusion": "The output is L times rho times the adjoint of L minus one half times the stated anticommutator, with the same order of matrix products as Eq. (6).",
+      "definitions": "The adjoint is conjugate transpose. The anticommutator with L adjoint times L is expanded as the sum of left and right multiplication.",
+      "dependencies": "The formula uses only matrix multiplication, addition, subtraction, conjugate transpose and scalar action from Mathlib.",
+      "hypotheses": "The dissipator is defined on the full complex matrix space. The rate and trace restrictions apply to the family used by the target proposition.",
+      "nonvacuity": "The fixed witness uses a nonzero jump and its dissipator acts on a nonzero matrix unit with a nonzero eigenvalue.",
+      "quantifiers": "The definition takes any complex N by N matrices L and rho, and it is evaluated at each indexed jump in the generator definition.",
+      "scope_and_credit": "The single-jump expression is the dissipative summand of Eq. (6), with the real rate supplied later by the generator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty sum is the zero generator. A summand with rate zero contributes zero for every input and can be omitted from a representation.",
+      "clause": "purely-dissipative-generator",
+      "conclusion": "The generator is exactly the weighted dissipative sum in Eq. (6) at H equal to zero. This same map acts on pure states and on eigenmatrices.",
+      "definitions": "Each coefficient is the real rate cast to a complex scalar. The result is the finite sum of those scalar multiples of the dissipators.",
+      "dependencies": "The definition uses Finset summation over Fin m and the preceding dissipator. Complex scalar multiplication acts entrywise on the matrix.",
+      "hypotheses": "The frozen assumptions set the Hamiltonian part to zero, in agreement with the discussion on pp. 4 and 12 and the admissible data of this target.",
+      "nonvacuity": "For the fixed witness the sum reduces to one dissipator with rate one and the file records a nonzero eigenvalue of this generator.",
+      "quantifiers": "The sum ranges over every jump in the finite indexed family. The generator accepts an arbitrary matrix rho of the chosen size.",
+      "scope_and_credit": "Section 5 explicitly includes Lindblad operators among generators of positive trace-preserving dynamics. This target specifies the purely dissipative GKLS subclass.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension zero has an empty unit sphere and no nonzero matrix to test. A zero generator in positive dimension has scale zero.",
+      "clause": "pure-state-scale",
+      "conclusion": "The real supremum equals the maximum of the continuous expectation norm for positive dimension, identifying the Lean scale with the value in Eq. (88).",
+      "definitions": "vecMulVec psi (star psi) forms the rank-one matrix psi times its adjoint. The matrix-vector product and star dot product implement its generator expectation.",
+      "dependencies": "The scale uses the preceding generator, the real supremum operation and the complex norm. Compactness and continuity justify the manuscript comparison.",
+      "hypotheses": "The unit norm equality is the squared Euclidean norm condition in the frozen assumptions. Positive dimension gives a nonempty compact unit sphere.",
+      "nonvacuity": "The source file supplies a unit vector yielding norm one in the fixed witness and a bound on all unit-vector values for that witness.",
+      "quantifiers": "The set for the supremum comprises the expectation norms for all complex vectors whose sum of squared component norms is one.",
+      "scope_and_credit": "The authors define this quantity as the pure-state scale in Eq. (88). The target instantiates it on the specified finite GKLS generator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero eigenvalue is covered when its eigenmatrix is nonzero. Dimension zero has no such eigenmatrix. A scale of zero is excluded before division.",
+      "clause": "positive-scale-eigenpair",
+      "conclusion": "Every pair meeting these conditions represents an eigenvalue to which the normalized disk inequality applies. Every eigenvalue in finite dimension arises this way.",
+      "definitions": "The equation generator applied to X equals lambda acting on X is the eigenmatrix equation for the generator on the full complex matrix space.",
+      "dependencies": "The clause uses the frozen generator and scale above. The explicit matrix eigenpair expresses the spectrum condition without a separate spectral operator definition.",
+      "hypotheses": "The scale must be strictly positive and X must be nonzero. The generator equality is required for each candidate pair before the bound is asserted.",
+      "nonvacuity": "The fixed witness satisfies positive scale and uses the nonzero matrix unit E01 with eigenvalue minus two plus two thirds times the imaginary unit.",
+      "quantifiers": "After the strictly positive scale premise, the proposition ranges over every complex lambda and every complex N by N matrix X.",
+      "scope_and_credit": "Equation (88) and the sentence immediately after it address the spectrum of the scaled generator. The positivity premise gives the explicit domain of that scaling.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed. In particular the zero eigenvalue maps to zero under scaling and its distance from the center minus one is one.",
+      "clause": "closed-disk-conclusion",
+      "conclusion": "The inequality is less than or equal to one, exactly the radius-one closed disk condition on lambda divided by the scale.",
+      "definitions": "The complex norm is the modulus. The real scale is cast to the complex numbers for the division, and adding one gives distance from the center minus one.",
+      "dependencies": "The statement needs complex division and the complex norm. The admissible eigenpair and real scale are defined by the preceding clauses.",
+      "hypotheses": "The positive scale and the eigenmatrix premises remain in force at the norm inequality. The formal bound inherits the rate and trace conditions.",
+      "nonvacuity": "The upstream theorem uses a nonzero eigenmatrix and a strict modulus greater than one to contradict this bound for the pinned witness.",
+      "quantifiers": "The norm bound is required for each eigenpair under the preceding universal generator and eigenpair binders.",
+      "scope_and_credit": "The authors pose the disk containment in Conjecture 3. The fixed TrureTuring result proves the negation of the frozen finite purely dissipative instance.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f721c0b87c58e563bcfbb2ded8f4b30c08982573f01e0ccbac02009ac44c7750",
+  "repository": "lean4human/L4H-20261210-015224-9A90-DissipatorSpectralDiskConjecture3",
+  "reviewer_operation": "site-review-NWYzCtgN94wHih6QbrnalWxXL1I3mRz4tQnWHcvn5Fc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English manuscript and Lean target were checked against Eq. (6) on p. 3, the purely dissipative scope on pp. 4 and 12, Eq. (58) on p. 14, and Conjecture 3 with Eq. (88) on p. 19. The six clauses cover all generator and eigenpair binders, the rate and trace premises, the dissipator and generator definitions, the pure-state scale, its positivity premise and the closed-disk conclusion. The decoded English and Chinese publication fields were read against the same target. The title specifies the GKLS scope. The paper’s ensuing optimality assertion and SDP question have separate locations. The cited TrureTuring result establishes the negative direction for this frozen universal bound.",
+  "source_digest": "9deb8db47be52892c01577d312c2e64f56aee7fa83a5a8fef1de06796231ae24",
+  "target_id": "proposition"
+}
