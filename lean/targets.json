@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-015224-9A90-DissipatorSpectralDiskConjecture3",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $N,m$ be natural numbers. For $1\\le k\\le m$, let $\\gamma_k\\ge 0$ be real and let $L_k\\in M_N(\\mathbb C)$ satisfy $\\operatorname{tr}(L_k)=0$. Define the purely dissipative GKLS generator by\n$$\n\\begin{aligned}\n\\mathcal D_L(\\rho)\n  &= L\\rho L^\\dagger-\\tfrac12\\bigl(L^\\dagger L\\rho+\\rho L^\\dagger L\\bigr),\\\\\n\\mathcal L(\\rho) &= \\sum_{k=1}^{m}\\gamma_k\\mathcal D_{L_k}(\\rho).\n\\end{aligned}\n$$\nDefine the pure-state scale by\n$$\n\\nu=\\sup_{\\|\\psi\\|_2=1}\n     \\bigl|\\psi^\\dagger\\mathcal L(\\psi\\psi^\\dagger)\\psi\\bigr|.\n$$\nIf $\\nu>0$, does every $\\lambda\\in\\mathbb C$ and every nonzero $X\\in M_N(\\mathbb C)$ satisfying $\\mathcal L(X)=\\lambda X$ obey\n$$\n\\left|1+\\frac{\\lambda}{\\nu}\\right|\\le 1.\n$$\nThis asks whether the spectrum of $\\mathcal L/\\nu$ lies in the closed disk of radius $1$ centered at $-1$.",
+          "title": "Chruściński–Denisov–Tarnowski–Życzkowski Conjecture 3 for purely dissipative GKLS generators",
+          "value": "The proposed scale comes from the action of the generator on pure states. A disk bound at this scale would constrain the real and imaginary parts of every eigenvalue using pure-state data."
+        },
+        "zh": {
+          "statement": "设 $N,m$ 为自然数。对 $1\\le k\\le m$，取非负实数 $\\gamma_k$ 和满足 $\\operatorname{tr}(L_k)=0$ 的复矩阵 $L_k\\in M_N(\\mathbb C)$。定义纯耗散 GKLS 生成元\n$$\n\\begin{aligned}\n\\mathcal D_L(\\rho)\n  &= L\\rho L^\\dagger-\\tfrac12\\bigl(L^\\dagger L\\rho+\\rho L^\\dagger L\\bigr),\\\\\n\\mathcal L(\\rho) &= \\sum_{k=1}^{m}\\gamma_k\\mathcal D_{L_k}(\\rho).\n\\end{aligned}\n$$\n定义纯态尺度\n$$\n\\nu=\\sup_{\\|\\psi\\|_2=1}\n     \\bigl|\\psi^\\dagger\\mathcal L(\\psi\\psi^\\dagger)\\psi\\bigr|.\n$$\n若 $\\nu>0$，对任意 $\\lambda\\in\\mathbb C$ 和满足 $\\mathcal L(X)=\\lambda X$ 的非零矩阵 $X\\in M_N(\\mathbb C)$，是否都有\n$$\n\\left|1+\\frac{\\lambda}{\\nu}\\right|\\le 1.\n$$\n也就是说，$\\mathcal L/\\nu$ 的谱是否包含在以 $-1$ 为圆心、半径为 $1$ 的闭圆盘内？",
+          "title": "Chruściński–Denisov–Tarnowski–Życzkowski 猜想 3 的纯耗散 GKLS 情形",
+          "value": "这一尺度由生成元在纯态上的作用确定。若圆盘界成立，就可用纯态数据同时约束每个特征值的实部和虚部。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dariusz Chruściński",
+          "Sergey Denisov",
+          "Wojciech Tarnowski",
+          "Karol Życzkowski"
+        ],
+        "locator": "§5 “Beyond complete positivity”, p. 19, Conjecture 3 and Eq. (88). The GKLS formula is Eq. (6), p. 3. The purely dissipative scope is stated on pp. 4 and 12.",
+        "path": "README.md",
+        "prior_credit": "The authors posed Conjecture 3 for generators of positive trace-preserving dynamics and gave examples in §5. TrureTuring’s fixed result refutes its purely dissipative GKLS case, which also supplies a counterexample to the broader claim.",
+        "revision": "e5dcfbf0c6018500415d8c10ec78b6e948e3da55",
+        "sha256": "9deb8db47be52892c01577d312c2e64f56aee7fa83a5a8fef1de06796231ae24"
+      },
+      "state": "preparing",
+      "target_digest": "2781df942b294f0d8899c99853e3815861600a1e83c59449c952620c10d5c3b3"
+    }
+  }
 }
